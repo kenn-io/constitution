@@ -22,6 +22,15 @@ more specific repository instructions override these defaults.
   uniqueness, and nullability for structural integrity. Keep user authorization,
   business rules, and lifecycle decisions out of grants, `CHECK` constraints,
   triggers, and row-level policies.
+- Author forward database migrations (tables, columns, indexes) directly in a
+  pull request without a separate approval gate; pull request review and CI
+  checks gate the change. Treat migrations on `origin/main`, a tag, a release
+  branch, or any retained database as immutable. Never edit, rename, renumber,
+  squash, or delete a shipped migration. Add at most one new migration per
+  database or module per pull request, amended in place until merge, with no
+  compatibility shims for unshipped schema. Never run branch builds or
+  migrations against live or production databases; test upgrades on isolated
+  scratch copies or backups.
 
 ## 3. Finish the job
 - Pursue the requested outcome until it is verified or genuinely blocked.
