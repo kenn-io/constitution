@@ -5,7 +5,7 @@ coding agents. Direct user instructions and more specific repository
 instructions override it.
 
 The current release is
-[`v2026.11.03`](https://github.com/kenn-io/constitution/releases/tag/v2026.11.03).
+[`v2026.11.30`](https://github.com/kenn-io/constitution/releases/tag/v2026.11.30).
 
 ## Use it globally
 
