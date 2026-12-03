@@ -48,11 +48,12 @@ more specific repository instructions override these defaults.
 ## 5. Verify reality
 - Test behavior and contracts, not source text, configuration tautologies, or mocked versions of the same logic.
 - Never put benchmarks, wall-clock duration or speedup assertions,
-  process-global allocation or memory gates (`testing.AllocsPerRun`,
-  `runtime.ReadMemStats`, `debug.SetMemoryLimit`), or production-scale fixtures
-  into unit or default CI test functions (`Test*`). Prove performance
-  improvements with real benchmarks (`func Benchmark*`, `-benchmem`, or a
-  dedicated benchmark suite) run during verification and cited in the pull
+  process-global allocation or memory gates, or production-scale fixtures in
+  unit tests or any other test that default CI runs. In Go, keep
+  `testing.AllocsPerRun`, `runtime.ReadMemStats`, and `debug.SetMemoryLimit`
+  out of `Test*` functions. Prove performance improvements with benchmarks,
+  such as Go's `func Benchmark*` with `-benchmem` or a dedicated benchmark
+  suite. Run them during verification and report the results in the pull
   request description. Prove correctness and query behavior in unit tests using
   small fixtures, injectable page or batch sizes, virtual time, or structural
   assertions such as `EXPLAIN QUERY PLAN` or query counts on small inputs.
