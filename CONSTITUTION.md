@@ -47,6 +47,15 @@ more specific repository instructions override these defaults.
 
 ## 5. Verify reality
 - Test behavior and contracts, not source text, configuration tautologies, or mocked versions of the same logic.
+- Never put benchmarks, wall-clock duration or speedup assertions,
+  process-global allocation or memory gates (`testing.AllocsPerRun`,
+  `runtime.ReadMemStats`, `debug.SetMemoryLimit`), or production-scale fixtures
+  into unit or default CI test functions (`Test*`). Prove performance
+  improvements with real benchmarks (`func Benchmark*`, `-benchmem`, or a
+  dedicated benchmark suite) run during verification and cited in the pull
+  request description. Prove correctness and query behavior in unit tests using
+  small fixtures, injectable page or batch sizes, virtual time, or structural
+  assertions such as `EXPLAIN QUERY PLAN` or query counts on small inputs.
 - Run focused checks relevant to the change.
 - Review the resulting diff for unintended scope and unnecessary complexity.
 - Never claim success without fresh evidence. Distinguish verified facts, inferences, and unverified assumptions.
