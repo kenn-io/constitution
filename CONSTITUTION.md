@@ -69,7 +69,7 @@ more specific repository instructions override these defaults.
 - Describe pull requests as they exist now, not as a history of discarded approaches. Avoid walls of text.
 
 ## 7. Learn in the right place
-- Put durable project guidance in `AGENTS.md`; have `CLAUDE.md` import or symlink it when both agents are used.
+- Keep project guidance in `AGENTS.md` alone: repo-wide rules, plus links to subsystem guides.
 - Do not create agent-private memories instead of updating shared instructions.
 - Use skills for specialized repeatable workflows, not baseline behavior.
 - Before you start a task, load every installed skill whose description matches it.
