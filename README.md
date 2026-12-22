@@ -1,8 +1,8 @@
 # Clanker Constitution
 
-The Clanker Constitution defines concise default operating principles for
-coding agents. Direct user instructions and more specific repository
-instructions override it.
+The Clanker Constitution defines concise default operating principles for coding
+agents. Direct user instructions and more specific repository instructions
+override it.
 
 The current release is
 [`v2026.11.30`](https://github.com/kenn-io/constitution/releases/tag/v2026.11.30).
@@ -11,13 +11,13 @@ The current release is
 
 Keep a persistent checkout of this repository on trusted `main`. Link
 `CONSTITUTION.md` to `~/.codex/AGENTS.md` and to
-`~/.claude/rules/clanker-constitution.md`. Preserve existing destinations;
-merge the principles manually if either destination already exists.
+`~/.claude/rules/clanker-constitution.md`. Preserve existing destinations; merge
+the principles manually if either destination already exists.
 
 ## Use it in a repository
 
-Copy `CONSTITUTION.md` from a reviewed release tag to the repository root.
-Have the root `AGENTS.md` tell agents to read and follow it, and have the root
+Copy `CONSTITUTION.md` from a reviewed release tag to the repository root. Have
+the root `AGENTS.md` tell agents to read and follow it, and have the root
 `CLAUDE.md` import it with `@CONSTITUTION.md`. Keep downstream copies pinned;
 update them through normal pull-request review instead of fetching at agent
 startup.
