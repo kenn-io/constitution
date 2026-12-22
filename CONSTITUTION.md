@@ -67,8 +67,8 @@ more specific repository instructions override these defaults.
   deleted names, or mocked versions of the same logic.
 - Keep benchmarks, timing or speedup assertions, process-wide memory checks, and
   production-scale fixtures out of unit tests and default CI. Prove correctness
-  with small fixtures, injectable limits, virtual time, or query plans. Back a
-  performance claim with a benchmark and report its numbers in the pull request.
+  with small fixtures, injectable limits, or virtual time. Back a performance
+  claim with a benchmark and report its numbers in the pull request.
 - Review the resulting diff for unintended scope and unnecessary complexity.
 - Never claim success without fresh evidence. Distinguish verified facts,
   inferences, and unverified assumptions.
