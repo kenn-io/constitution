@@ -41,7 +41,6 @@ more specific repository instructions override these defaults.
   exact condition, evidence, and action needed to continue.
 - When parallel agents are allowed and useful, give them non-overlapping work,
   point them to the written instructions, and integrate their results.
-- Commit finished changes on a feature branch before handing back.
 
 ## 4. Protect existing work
 
