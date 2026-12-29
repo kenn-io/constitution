@@ -31,6 +31,13 @@ present itself as an exact canonical version.
 Releases use calendar tags such as `v2026.08.10`. A second release on the same
 date appends a numeric component, such as `v2026.08.10.1`. Tags are immutable.
 
+## Contributing
+
+We welcome bug reports and feature requests from everyone. To protect our users'
+security, we accept pull requests only from trusted collaborators, so please do
+not send unsolicited ones. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to
+report a problem, request a feature, or become a collaborator.
+
 ## License
 
 Clanker Constitution © 2026 Kenn Software LLC. Licensed under
