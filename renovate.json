@@ -1,0 +1,49 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "addLabels": ["dependencies"],
+  "extends": ["config:recommended", "schedule:weekly", "github>kenn-io/actions//renovate/release-age"],
+  "timezone": "America/New_York",
+  "osvVulnerabilityAlerts": true,
+  "prCreation": "not-pending",
+  "constraints": {
+    "ghActionsLock": "v0.5.1"
+  },
+  "customManagers": [
+    {
+      "description": ["The prek release that CI runs."],
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.github/workflows/ci\\.yml$/"],
+      "matchStrings": ["prek==(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      "depNameTemplate": "prek",
+      "packageNameTemplate": "j178/prek",
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^v(?<version>.+)$"
+    },
+    {
+      "description": ["Hook repositories in prek.toml, pinned to the commit of a tag."],
+      "customType": "regex",
+      "managerFilePatterns": ["/^prek\\.toml$/"],
+      "matchStrings": ["repo = \"https://github\\.com/(?<depName>[^\"]+)\"\\nrev = \"(?<currentDigest>[a-f0-9]{40})\" # (?<currentValue>\\S+)"],
+      "datasourceTemplate": "github-tags"
+    }
+  ],
+  "packageRules": [
+    {
+      "matchManagers": ["github-actions"],
+      "groupName": "GitHub Actions",
+      "groupSlug": "github-actions"
+    },
+    {
+      "description": ["The prek version in the workflow and the minimum in prek.toml move together."],
+      "matchPackageNames": ["j178/prek"],
+      "groupName": "prek",
+      "groupSlug": "prek"
+    },
+    {
+      "description": ["Group kenn-io releases. The shared release-age preset lets them skip the wait and the weekly window."],
+      "matchPackageNames": ["kenn-io/**", "github.com/kenn-io/**", "go.kenn.io/**", "@kenn-io/**"],
+      "groupName": "kenn-io dependencies",
+      "groupSlug": "kenn-io-dependencies"
+    }
+  ]
+}
