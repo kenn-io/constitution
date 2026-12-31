@@ -4,7 +4,14 @@ min_version = "2026.11.16"
 [settings]
 locked = true
 lockfile = true
-lockfile_platforms = ["linux-x64", "linux-arm64", "macos-arm64"]
+lockfile_platforms = [
+  "linux-x64",
+  "linux-arm64",
+  "macos-arm64",
+  "macos-x64",
+  "windows-x64",
+  "windows-arm64",
+]
 
 [tools]
 prek = "0.6.1"
