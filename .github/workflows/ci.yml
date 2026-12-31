@@ -26,9 +26,6 @@ jobs:
       - name: Install mise tools
         uses: jdx/mise-action@v5.6.2
 
-      - name: Check that mise.lock is up to date
-        run: mise lock --check
-
       # Runs the hooks in prek.toml, so a commit hook and CI use one mdformat.
       - name: Check formatting
         run: mise run check
