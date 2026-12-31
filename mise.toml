@@ -11,3 +11,7 @@ lockfile_platforms = ["linux-x64", "linux-arm64", "macos-arm64"]
 
 [tools]
 prek = "0.6.1"
+
+[tasks.check]
+description = "Run the hooks in prek.toml on every file"
+run = "prek run --all-files --show-diff-on-failure"

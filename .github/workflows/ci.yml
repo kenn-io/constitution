@@ -31,4 +31,4 @@ jobs:
 
       # Runs the hooks in prek.toml, so a commit hook and CI use one mdformat.
       - name: Check formatting
-        run: mise exec -- prek run --all-files --show-diff-on-failure
+        run: mise run check
